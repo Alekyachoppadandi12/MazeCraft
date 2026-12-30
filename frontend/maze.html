@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Maze — MAZE CRAFT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/maze.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M3 3h18v18H3z"></path>
+                        <path d="M3 9h6v6H9"></path>
+                        <path d="M15 3v9h6"></path>
+                        <path d="M15 15v6"></path>
+                        <path d="M9 9h3"></path>
+                    </svg>
+                </span>
+                <span class="logo-text">MAZE<span>CRAFT</span></span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="maze.html" class="active">Explore Maze</a></li>
+                <li><a href="algorithms.html">Algorithms</a></li>
+                <li><a href="about.html">About Project</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <span class="status-pill" id="backendStatusPill">
+                    <span class="status-dot"></span>CHECKING
+                </span>
+                <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound"></button>
+                <a href="algorithms.html" class="btn btn-secondary btn-sm btn-nav-cta">Compare AI</a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container page-header">
+        <!-- Live Statistics Dashboard Strip -->
+        <section class="stats-strip" aria-label="Live Statistics">
+            <div class="glass-card stat-tile">
+                <span class="stat-label">Mazes Generated</span>
+                <span class="stat-value cyan" id="statTotalGenerated">0</span>
+            </div>
+            <div class="glass-card stat-tile purple">
+                <span class="stat-label">Mazes Solved</span>
+                <span class="stat-value purple" id="statTotalSolved">0</span>
+            </div>
+            <div class="glass-card stat-tile">
+                <span class="stat-label">Selected Algorithm</span>
+                <span class="stat-value blue" id="statSelectedAlgo">BFS</span>
+            </div>
+            <div class="glass-card stat-tile purple">
+                <span class="stat-label">Visited Nodes</span>
+                <span class="stat-value purple" id="statVisitedNodes">0</span>
+            </div>
+            <div class="glass-card stat-tile green">
+                <span class="stat-label">Path Length</span>
+                <span class="stat-value green" id="statPathLength">0</span>
+            </div>
+            <div class="glass-card stat-tile">
+                <span class="stat-label">Execution Time</span>
+                <span class="stat-value cyan" id="statExecTime">0.000 ms</span>
+            </div>
+        </section>
+
+        <!-- Main Generator & Solver Workspace -->
+        <section class="dashboard-grid">
+            <!-- Left Control Panel -->
+            <aside class="glass-card control-panel">
+                <div class="panel-header">
+                    <span class="panel-title">Control Matrix</span>
+                    <span class="algo-badge cyan">LIVE API</span>
+                </div>
+
+                <!-- Maze Size -->
+                <div class="control-group">
+                    <label class="control-label">Maze Size</label>
+                    <div class="segmented-grid">
+                        <button type="button" class="seg-btn" data-size="10">10×10</button>
+                        <button type="button" class="seg-btn active" data-size="15">15×15</button>
+                        <button type="button" class="seg-btn" data-size="20">20×20</button>
+                        <button type="button" class="seg-btn" data-size="30">30×30</button>
+                    </div>
+                </div>
+
+                <!-- Layout Style -->
+                <div class="control-group">
+                    <label class="control-label" for="layoutSelect">Maze Layout</label>
+                    <select id="layoutSelect" class="styled-select">
+                        <option value="classic">Classic (Single Path DFS)</option>
+                        <option value="braided">Braided (Loops &amp; Multi-Path)</option>
+                        <option value="chambers">Open Chambers (Great for A*)</option>
+                    </select>
+                </div>
+
+                <!-- Algorithm Selection -->
+                <div class="control-group">
+                    <label class="control-label">AI Solver Algorithm</label>
+                    <div class="segmented-grid cols-3">
+                        <button type="button" class="seg-btn active" data-algo="BFS">BFS</button>
+                        <button type="button" class="seg-btn" data-algo="DFS">DFS</button>
+                        <button type="button" class="seg-btn" data-algo="ASTAR">A*</button>
+                    </div>
+                </div>
+
+                <!-- Animation Speed -->
+                <div class="control-group">
+                    <label class="control-label">Animation Speed</label>
+                    <div class="segmented-grid cols-3">
+                        <button type="button" class="seg-btn" data-speed="slow">Slow</button>
+                        <button type="button" class="seg-btn active" data-speed="normal">Normal</button>
+                        <button type="button" class="seg-btn" data-speed="fast">Fast</button>
+                    </div>
+                </div>
+
+                <!-- Animate Generation Toggle -->
+                <label class="toggle-row">
+                    <span>Animate Maze Generation</span>
+                    <span style="position:relative;">
+                        <input type="checkbox" id="animateGenToggle" checked hidden>
+                        <span class="toggle-switch"></span>
+                    </span>
+                </label>
+
+                <!-- Action Buttons -->
+                <div class="btn-stack">
+                    <button type="button" class="btn btn-primary" id="generateBtn">
+                        ⚡ Generate New Maze
+                    </button>
+                    <button type="button" class="btn btn-success" id="solveBtn">
+                        🧠 Solve Maze with AI
+                    </button>
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-secondary btn-sm" id="pauseResumeBtn" disabled>
+                            ⏸ Pause
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="resetBtn">
+                            ↺ Reset Maze
+                        </button>
+                    </div>
+                </div>
+
+                <hr style="border:none; border-top:1px solid var(--border-subtle);">
+
+                <!-- Challenge & Compare Actions -->
+                <div class="btn-stack">
+                    <button type="button" class="btn btn-purple" id="challengeBtn">
+                        🎮 Manual Challenge Mode
+                    </button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="randomChallengeBtn">
+                        🎲 Random Maze Challenge
+                    </button>
+                    <a href="algorithms.html" class="btn btn-secondary btn-sm" id="compareLinkBtn">
+                        🏁 Compare All on This Maze →
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Right Canvas Visualization Stage -->
+            <div class="glass-card canvas-stage">
+                <div class="stage-topbar">
+                    <div class="stage-info">
+                        <h1 class="stage-title">AI Path Explorer</h1>
+                        <span class="algo-badge cyan" id="stageSizeBadge">15×15 • CLASSIC</span>
+                    </div>
+                    <div class="stage-tools">
+                        <button type="button" class="btn btn-ghost btn-sm" id="fullscreenBtn" title="Fullscreen Mode">
+                            ⛶ Fullscreen
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="downloadBtn" title="Download Maze as PNG">
+                            ⬇ Download PNG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manual Challenge HUD (hidden until active) -->
+                <div class="challenge-hud hidden" id="challengeHud">
+                    <div class="challenge-metrics">
+                        <span>MODE: <strong>PLAYER CHALLENGE</strong></span>
+                        <span>STEPS: <strong id="challengeSteps">0</strong></span>
+                        <span>TIME: <strong id="challengeTime">0.0s</strong></span>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="stopChallengeBtn">Exit Challenge</button>
+                </div>
+
+                <!-- Main HTML5 Canvas -->
+                <div class="canvas-frame" id="canvasFrame">
+                    <canvas id="mazeCanvas" width="600" height="600"></canvas>
+
+                    <div class="canvas-overlay hidden" id="canvasOverlay">
+                        <div class="spinner hidden" id="overlaySpinner"></div>
+                        <h3 id="overlayTitle">Connecting...</h3>
+                        <p id="overlayMsg">Please wait.</p>
+                        <button type="button" class="btn btn-primary btn-sm hidden" id="overlayAction">Retry</button>
+                    </div>
+                </div>
+
+                <!-- Touch / On-screen D-Pad for Challenge Mode -->
+                <div class="dpad" id="touchDpad">
+                    <div></div>
+                    <button type="button" class="dpad-btn" data-dir="-1,0" aria-label="Up">▲</button>
+                    <div></div>
+                    <button type="button" class="dpad-btn" data-dir="0,-1" aria-label="Left">◄</button>
+                    <button type="button" class="dpad-btn" data-dir="1,0" aria-label="Down">▼</button>
+                    <button type="button" class="dpad-btn" data-dir="0,1" aria-label="Right">►</button>
+                </div>
+
+                <!-- Color Legend -->
+                <div class="legend-bar">
+                    <span class="legend-item"><span class="legend-swatch sw-wall"></span>Wall</span>
+                    <span class="legend-item"><span class="legend-swatch sw-path"></span>Path</span>
+                    <span class="legend-item"><span class="legend-swatch sw-start"></span>Start (S)</span>
+                    <span class="legend-item"><span class="legend-swatch sw-end"></span>Destination (E)</span>
+                    <span class="legend-item"><span class="legend-swatch sw-visited"></span>Visited</span>
+                    <span class="legend-item"><span class="legend-swatch sw-solution"></span>Solution</span>
+                    <span class="legend-item"><span class="legend-swatch sw-player"></span>Player</span>
+                </div>
+
+                <!-- Live AI Explorer Progress & Info -->
+                <div class="explorer-info">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                        <strong id="explorerAlgoTitle" style="color:var(--neon-cyan); font-family:var(--font-display); font-size:0.92rem;">Breadth-First Search (BFS)</strong>
+                        <span id="explorerStatus" style="font-size:0.84rem; color:var(--text-secondary);">Initializing...</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="explorerProgress"></div>
+                    </div>
+                    <p id="explorerAlgoDesc" style="font-size:0.83rem; color:var(--text-muted); margin:0;"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>© 2026 <strong style="color:var(--neon-cyan)">MAZE CRAFT</strong> — Powered by Java Spring Boot &amp; HTML5 Canvas</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="algorithms.html">Algorithms</a>
+                <a href="about.html">About Project</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/sound.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/maze.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Race &amp; Comparison — MAZE CRAFT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/maze.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M3 3h18v18H3z"></path>
+                        <path d="M3 9h6v6H9"></path>
+                        <path d="M15 3v9h6"></path>
+                        <path d="M15 15v6"></path>
+                        <path d="M9 9h3"></path>
+                    </svg>
+                </span>
+                <span class="logo-text">MAZE<span>CRAFT</span></span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="maze.html">Explore Maze</a></li>
+                <li><a href="algorithms.html" class="active">Algorithms</a></li>
+                <li><a href="about.html">About Project</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <span class="status-pill" id="backendStatusPill">
+                    <span class="status-dot"></span>CHECKING
+                </span>
+                <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound"></button>
+                <a href="maze.html" class="btn btn-primary btn-sm btn-nav-cta">Open Explorer</a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container page-header">
+        <div class="section-heading" style="margin-bottom: 2rem;">
+            <span class="section-tag">// Side-By-Side Benchmark Arena</span>
+            <h1 class="section-title">Algorithm Race &amp; <span class="gradient-text">Comparison</span></h1>
+            <p class="section-desc">
+                Execute BFS, DFS, and A* simultaneously on the exact same maze and compare execution time, explored nodes, and solution path length.
+            </p>
+        </div>
+
+        <!-- Toolbar Controls -->
+        <section class="glass-card compare-toolbar">
+            <div class="toolbar-group">
+                <select id="cmpSizeSelect" class="styled-select" style="width:auto; min-width:110px;">
+                    <option value="10">10×10</option>
+                    <option value="15" selected>15×15</option>
+                    <option value="20">20×20</option>
+                    <option value="30">30×30</option>
+                </select>
+                <select id="cmpLayoutSelect" class="styled-select" style="width:auto; min-width:185px;">
+                    <option value="classic">Classic (Single Path)</option>
+                    <option value="braided" selected>Braided (Loops)</option>
+                    <option value="chambers">Open Chambers</option>
+                </select>
+                <span class="algo-badge cyan" id="cmpMazeLabel">READY</span>
+            </div>
+
+            <div class="toolbar-group">
+                <div class="segmented-grid cols-3" style="width:190px;">
+                    <button type="button" class="seg-btn" data-race-speed="slow">Slow</button>
+                    <button type="button" class="seg-btn active" data-race-speed="normal">Norm</button>
+                    <button type="button" class="seg-btn" data-race-speed="fast">Fast</button>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="useCurrentMazeBtn">Use Last Maze</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="cmpGenerateBtn">⚡ New Maze</button>
+                <button type="button" class="btn btn-primary btn-sm" id="runCompareBtn">🏁 Run Race</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="pauseRaceBtn" disabled>⏸ Pause</button>
+                <button type="button" class="btn btn-purple btn-sm" id="replayRaceBtn" disabled>↺ Replay</button>
+            </div>
+        </section>
+
+        <!-- Winner Highlight Cards -->
+        <section class="winner-strip">
+            <div class="glass-card winner-card accent-cyan">
+                <div class="winner-icon">⚡</div>
+                <div>
+                    <small>Fastest Execution</small>
+                    <strong id="winnerFastest">—</strong>
+                </div>
+            </div>
+            <div class="glass-card winner-card accent-purple">
+                <div class="winner-icon">🎯</div>
+                <div>
+                    <small>Fewest Visited Nodes</small>
+                    <strong id="winnerFewest" style="color:#d8b4fe;">—</strong>
+                </div>
+            </div>
+            <div class="glass-card winner-card" style="border-color:rgba(16,185,129,0.38);">
+                <div class="winner-icon" style="border-color:rgba(16,185,129,0.45); background:rgba(16,185,129,0.12);">🏆</div>
+                <div>
+                    <small>Shortest Path Winner</small>
+                    <strong id="winnerShortest" style="color:#6ee7b7;">—</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Side-by-Side Live Algorithm Race -->
+        <section class="race-grid">
+            <!-- BFS -->
+            <div class="glass-card race-card bfs">
+                <div class="race-card-header">
+                    <h3 style="color:var(--neon-cyan);">BFS — Breadth-First</h3>
+                    <span class="algo-badge cyan" id="raceStatus-BFS">READY</span>
+                </div>
+                <div class="race-canvas-wrap">
+                    <canvas id="raceCanvas-BFS" width="320" height="320"></canvas>
+                </div>
+                <div class="race-metrics">
+                    <div class="race-metric"><span>Visited</span><strong id="raceVisited-BFS">0</strong></div>
+                    <div class="race-metric"><span>Path</span><strong id="racePath-BFS">0</strong></div>
+                    <div class="race-metric"><span>Time</span><strong id="raceTime-BFS">0 ms</strong></div>
+                </div>
+            </div>
+
+            <!-- DFS -->
+            <div class="glass-card race-card dfs">
+                <div class="race-card-header">
+                    <h3 style="color:#d8b4fe;">DFS — Depth-First</h3>
+                    <span class="algo-badge purple" id="raceStatus-DFS">READY</span>
+                </div>
+                <div class="race-canvas-wrap">
+                    <canvas id="raceCanvas-DFS" width="320" height="320"></canvas>
+                </div>
+                <div class="race-metrics">
+                    <div class="race-metric"><span>Visited</span><strong id="raceVisited-DFS">0</strong></div>
+                    <div class="race-metric"><span>Path</span><strong id="racePath-DFS">0</strong></div>
+                    <div class="race-metric"><span>Time</span><strong id="raceTime-DFS">0 ms</strong></div>
+                </div>
+            </div>
+
+            <!-- A* -->
+            <div class="glass-card race-card astar">
+                <div class="race-card-header">
+                    <h3 style="color:#6ee7b7;">A* — A-Star Search</h3>
+                    <span class="algo-badge green" id="raceStatus-ASTAR">READY</span>
+                </div>
+                <div class="race-canvas-wrap">
+                    <canvas id="raceCanvas-ASTAR" width="320" height="320"></canvas>
+                </div>
+                <div class="race-metrics">
+                    <div class="race-metric"><span>Visited</span><strong id="raceVisited-ASTAR">0</strong></div>
+                    <div class="race-metric"><span>Path</span><strong id="racePath-ASTAR">0</strong></div>
+                    <div class="race-metric"><span>Time</span><strong id="raceTime-ASTAR">0 ms</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom HTML5 Neon Bar Charts -->
+        <section class="charts-grid">
+            <div class="glass-card chart-card">
+                <h3>📊 Visited Nodes (Lower is More Efficient)</h3>
+                <canvas id="chartVisited" height="220"></canvas>
+            </div>
+            <div class="glass-card chart-card">
+                <h3>⏱ Execution Time in ms (Lower is Faster)</h3>
+                <canvas id="chartTime" height="220"></canvas>
+            </div>
+            <div class="glass-card chart-card">
+                <h3>📏 Solution Path Length (Lower is Shorter)</h3>
+                <canvas id="chartPath" height="220"></canvas>
+            </div>
+        </section>
+
+        <!-- Comparison Summary Table + Global Totals -->
+        <section class="glass-card table-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+                <h3 style="margin:0;">Detailed Benchmark Report</h3>
+                <div style="display:flex; gap:1.25rem; font-family:var(--font-mono); font-size:0.8rem; color:var(--text-secondary);">
+                    <span>Generated: <strong style="color:var(--neon-cyan)" id="cmpStatGen">0</strong></span>
+                    <span>Solved: <strong style="color:#d8b4fe" id="cmpStatSolved">0</strong></span>
+                    <span>Races: <strong style="color:#6ee7b7" id="cmpStatTotal">0</strong></span>
+                </div>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Status</th>
+                        <th>Execution Time</th>
+                        <th>Visited Nodes</th>
+                        <th>Path Length</th>
+                        <th>Optimality</th>
+                    </tr>
+                </thead>
+                <tbody id="comparisonTableBody">
+                    <tr>
+                        <td colspan="6" style="text-align:center; color:var(--text-muted); padding:2rem;">
+                            Click <strong>Run Race</strong> to compare BFS, DFS, and A* on the same maze.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="insight-banner" id="insightBanner">
+                Waiting for comparison results from the Java Spring Boot backend...
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>© 2026 <strong style="color:var(--neon-cyan)">MAZE CRAFT</strong> — Algorithm Comparison Arena</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="maze.html">Explore Maze</a>
+                <a href="about.html">About Project</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/sound.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/comparison.js"></script>
+</body>
+</html>

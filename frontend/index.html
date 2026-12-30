@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAZE CRAFT — Procedural Maze Generator & Intelligent Solver</title>
+    <meta name="description" content="Generate infinite procedural mazes and explore intelligent pathfinding algorithms (BFS, DFS, A*) powered by Java Spring Boot.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M3 3h18v18H3z"></path>
+                        <path d="M3 9h6v6H9"></path>
+                        <path d="M15 3v9h6"></path>
+                        <path d="M15 15v6"></path>
+                        <path d="M9 9h3"></path>
+                    </svg>
+                </span>
+                <span class="logo-text">MAZE<span>CRAFT</span></span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="maze.html">Explore Maze</a></li>
+                <li><a href="algorithms.html">Algorithms</a></li>
+                <li><a href="about.html">About Project</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <span class="status-pill" id="backendStatusPill">
+                    <span class="status-dot"></span>CHECKING
+                </span>
+                <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound"></button>
+                <a href="maze.html" class="btn btn-primary btn-sm btn-nav-cta">Get Started</a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Animated Maze Background -->
+    <header class="hero">
+        <canvas id="heroMazeCanvas"></canvas>
+        <div class="hero-vignette"></div>
+
+        <div class="container hero-content">
+            <div class="hero-eyebrow">
+                <span>◈</span> AI-Powered Pathfinding Arena • Java Spring Boot
+            </div>
+
+            <h1 class="hero-title">
+                Enter The Maze.<br>
+                <span class="gradient-text">Challenge The Algorithm.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Generate infinite mazes. Explore intelligent algorithms. Discover the perfect path.
+            </p>
+
+            <div class="hero-cta-group">
+                <a href="maze.html" class="btn btn-primary btn-lg btn-glow-pulse">
+                    <span>⚡</span> START EXPLORING
+                </a>
+                <a href="algorithms.html" class="btn btn-secondary btn-lg">
+                    <span>🏁</span> Algorithm Race
+                </a>
+                <a href="maze.html?mode=challenge" class="btn btn-purple btn-lg">
+                    <span>🎮</span> Play Challenge
+                </a>
+            </div>
+
+            <!-- Live Backend Statistics Preview -->
+            <div class="hero-stats-row">
+                <div class="glass-card hero-stat-card accent-cyan">
+                    <div class="hero-stat-value" id="heroTotalGenerated">0</div>
+                    <div class="hero-stat-label">Mazes Generated</div>
+                </div>
+                <div class="glass-card hero-stat-card accent-purple">
+                    <div class="hero-stat-value" id="heroTotalSolved">0</div>
+                    <div class="hero-stat-label">Mazes Solved</div>
+                </div>
+                <div class="glass-card hero-stat-card">
+                    <div class="hero-stat-value" id="heroTotalCompared">0</div>
+                    <div class="hero-stat-label">Algorithm Races</div>
+                </div>
+                <div class="glass-card hero-stat-card">
+                    <div class="hero-stat-value">3</div>
+                    <div class="hero-stat-label">AI Solvers (BFS · DFS · A*)</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Core Features Showcase -->
+    <section class="section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-tag">// Platform Capabilities</span>
+                <h2 class="section-title">Next-Gen Procedural Intelligence</h2>
+                <p class="section-desc">
+                    Every maze is generated on demand in Java using Randomized Depth-First Search and solved through REST APIs with live canvas animations.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                            <path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path>
+                        </svg>
+                    </div>
+                    <h3>Procedural Maze Engine</h3>
+                    <p>Generate unlimited valid mazes across 10×10, 15×15, 20×20, and 30×30 grids with Classic, Braided, and Open Chamber layouts.</p>
+                </div>
+
+                <div class="glass-card feature-card">
+                    <div class="feature-icon purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 7v5l3 3"></path>
+                        </svg>
+                    </div>
+                    <h3>Real-Time AI Path Explorer</h3>
+                    <p>Watch BFS, DFS, and A* expand cell by cell with pause/resume, adjustable speed modes, and neon cyan solution trails.</p>
+                </div>
+
+                <div class="glass-card feature-card">
+                    <div class="feature-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3v18h18"></path>
+                            <rect x="7" y="10" width="3" height="8"></rect>
+                            <rect x="12" y="6" width="3" height="12"></rect>
+                            <rect x="17" y="13" width="3" height="5"></rect>
+                        </svg>
+                    </div>
+                    <h3>Algorithm Race & Charts</h3>
+                    <p>Pit all three algorithms against the exact same maze side by side and analyze execution time, visited nodes, and optimality.</p>
+                </div>
+
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 12h4m-2-2v4m7-2h.01M18 10h.01"></path>
+                            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                        </svg>
+                    </div>
+                    <h3>Manual Maze Challenge</h3>
+                    <p>Test your own instincts! Navigate from Start to Destination with Arrow keys, WASD, or touch controls while racing the clock.</p>
+                </div>
+
+                <div class="glass-card feature-card">
+                    <div class="feature-icon purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3>Java Spring Boot REST API</h3>
+                    <p>Clean object-oriented backend architecture with dedicated controller, service, generator, solver classes, validation, and CORS.</p>
+                </div>
+
+                <div class="glass-card feature-card">
+                    <div class="feature-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
+                    <h3>Export, Fullscreen & Audio</h3>
+                    <p>View mazes in fullscreen, download crisp PNG snapshots, and enjoy optional synthesized futuristic Web Audio sound effects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Algorithms Preview -->
+    <section class="section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-tag">// Intelligent Solvers</span>
+                <h2 class="section-title">Three Algorithms. One Labyrinth.</h2>
+            </div>
+
+            <div class="algo-preview-grid">
+                <div class="glass-card feature-card accent-cyan">
+                    <span class="algo-badge cyan">BFS • Queue (FIFO)</span>
+                    <h3>Breadth-First Search</h3>
+                    <p>Explores uniformly outward like ripples in water. Always guarantees the shortest path in unweighted mazes.</p>
+                </div>
+                <div class="glass-card feature-card accent-purple">
+                    <span class="algo-badge purple">DFS • Stack (LIFO)</span>
+                    <h3>Depth-First Search</h3>
+                    <p>Dives deep into corridors before backtracking. Fast to wander, yet can take winding detours in braided mazes.</p>
+                </div>
+                <div class="glass-card feature-card" style="border-color: rgba(16, 185, 129, 0.35);">
+                    <span class="algo-badge green">A* • Manhattan Heuristic</span>
+                    <h3>A-Star Search</h3>
+                    <p>Combines path cost g(n) with Manhattan distance h(n) to reach the exit optimally while exploring far fewer cells.</p>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top: 2.5rem;">
+                <a href="algorithms.html" class="btn btn-secondary btn-lg">Launch Side-by-Side Comparison →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>© 2026 <strong style="color:var(--neon-cyan)">MAZE CRAFT</strong> — Procedural Maze Generator & Intelligent Solver</span>
+            <div class="footer-links">
+                <a href="maze.html">Explore Maze</a>
+                <a href="algorithms.html">Algorithms</a>
+                <a href="about.html">About Project</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/sound.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

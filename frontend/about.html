@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project — MAZE CRAFT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M3 3h18v18H3z"></path>
+                        <path d="M3 9h6v6H9"></path>
+                        <path d="M15 3v9h6"></path>
+                        <path d="M15 15v6"></path>
+                        <path d="M9 9h3"></path>
+                    </svg>
+                </span>
+                <span class="logo-text">MAZE<span>CRAFT</span></span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="maze.html">Explore Maze</a></li>
+                <li><a href="algorithms.html">Algorithms</a></li>
+                <li><a href="about.html" class="active">About Project</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <span class="status-pill" id="backendStatusPill">
+                    <span class="status-dot"></span>CHECKING
+                </span>
+                <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound"></button>
+                <a href="maze.html" class="btn btn-primary btn-sm btn-nav-cta">Get Started</a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container page-header">
+        <div class="section-heading">
+            <span class="section-tag">// Project Documentation &amp; Theory</span>
+            <h1 class="section-title">About <span class="gradient-text">MAZE CRAFT</span></h1>
+            <p class="section-desc">
+                An interactive full-stack computer science platform demonstrating procedural maze generation and intelligent graph pathfinding algorithms.
+            </p>
+        </div>
+
+        <!-- Core Concepts -->
+        <div class="about-grid-2">
+            <article class="glass-card about-card accent-cyan">
+                <h2>What is Maze Craft?</h2>
+                <p>
+                    <strong>MAZE CRAFT</strong> is a full-stack web application built with HTML5, CSS3, Vanilla JavaScript, HTML Canvas, and a <strong>Java Spring Boot REST API</strong> backend.
+                </p>
+                <p>
+                    It transforms classic Data Structures and Algorithms (DSA) concepts—stacks, queues, priority queues, graph traversal, and heuristics—into a visually engaging, interactive gaming experience where learners can generate mazes, watch AI algorithms think step by step, race them head-to-head, or solve mazes manually.
+                </p>
+            </article>
+
+            <article class="glass-card about-card accent-purple">
+                <h2>Procedural Maze Generation</h2>
+                <p>
+                    Rather than hard-coding fixed grids, Maze Craft generates unique mazes procedurally in Java using the <strong>Iterative Randomized Depth-First Search (Recursive Backtracker)</strong> algorithm.
+                </p>
+                <ul class="clean-list">
+                    <li>Starts with a grid filled completely with walls.</li>
+                    <li>Picks random unvisited neighbor cells 2 steps away and carves the wall between them.</li>
+                    <li>Backtracks using an explicit stack until every reachable cell is carved.</li>
+                    <li>Supports <strong>Classic</strong>, <strong>Braided (Loops)</strong>, and <strong>Open Chamber</strong> layouts while guaranteeing Start-to-End connectivity via BFS verification.</li>
+                </ul>
+            </article>
+        </div>
+
+        <!-- Why BFS, DFS & A* Are Used -->
+        <section class="section" style="padding: 2rem 0 3rem;">
+            <div class="section-heading" style="margin-bottom: 2rem;">
+                <span class="section-tag">// Core Algorithms</span>
+                <h2 class="section-title">Intelligent Maze Solving Explained</h2>
+            </div>
+
+            <div class="algo-preview-grid">
+                <article class="glass-card about-card accent-cyan">
+                    <span class="algo-badge cyan" style="margin-bottom:0.8rem;">BFS</span>
+                    <h3>Breadth-First Search</h3>
+                    <p>Explores the maze uniformly layer by layer using a <strong>Queue (FIFO)</strong>. Every neighbor at distance <em>d</em> is checked before moving to <em>d + 1</em>.</p>
+                    <div class="formula-box">Time: O(V + E) &nbsp;|&nbsp; Space: O(V)</div>
+                    <ul class="clean-list">
+                        <li><strong>Shortest Path:</strong> Always guaranteed in unweighted mazes.</li>
+                        <li><strong>Trade-off:</strong> Explores many unnecessary cells in open maps.</li>
+                    </ul>
+                </article>
+
+                <article class="glass-card about-card accent-purple">
+                    <span class="algo-badge purple" style="margin-bottom:0.8rem;">DFS</span>
+                    <h3>Depth-First Search</h3>
+                    <p>Follows a single corridor as deep as possible using a <strong>Stack (LIFO)</strong>, backtracking only when hitting a dead end.</p>
+                    <div class="formula-box">Time: O(V + E) &nbsp;|&nbsp; Space: O(V)</div>
+                    <ul class="clean-list">
+                        <li><strong>Strength:</strong> Simple, dives straight down paths.</li>
+                        <li><strong>Trade-off:</strong> Does <em>not</em> guarantee the shortest path when loops exist.</li>
+                    </ul>
+                </article>
+
+                <article class="glass-card about-card" style="border-color:rgba(16,185,129,0.35);">
+                    <span class="algo-badge green" style="margin-bottom:0.8rem;">A*</span>
+                    <h3>A-Star Search</h3>
+                    <p>Uses a <strong>Priority Queue</strong> guided by both actual cost so far and the admissible <strong>Manhattan distance heuristic</strong> toward the goal.</p>
+                    <div class="formula-box">f(n) = g(n) + |r₁ - r₂| + |c₁ - c₂|</div>
+                    <ul class="clean-list">
+                        <li><strong>Shortest Path:</strong> Always guaranteed with an admissible heuristic.</li>
+                        <li><strong>Strength:</strong> Visits drastically fewer nodes than BFS.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Full-Stack Architecture -->
+        <article class="glass-card about-card" style="margin-bottom: 2.5rem;">
+            <h2>System Architecture</h2>
+            <p>
+                The frontend never fakes algorithm behavior—every maze, visited cell list, solution path, and execution timing comes directly from the Java Spring Boot REST API:
+            </p>
+            <div class="arch-flow">
+                <div class="arch-node">
+                    <strong>HTML5 / CSS3 / JS</strong>
+                    <span>Canvas visualization &amp; live controls</span>
+                </div>
+                <span class="arch-arrow">→</span>
+                <div class="arch-node">
+                    <strong>REST API (JSON)</strong>
+                    <span>/generate · /solve · /compare · /health</span>
+                </div>
+                <span class="arch-arrow">→</span>
+                <div class="arch-node">
+                    <strong>Spring Boot Service</strong>
+                    <span>Validation, CORS &amp; Live Statistics</span>
+                </div>
+                <span class="arch-arrow">→</span>
+                <div class="arch-node">
+                    <strong>Java Algorithms</strong>
+                    <span>MazeGenerator · BFS · DFS · A*</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Real-World Applications -->
+        <section>
+            <div class="section-heading" style="margin-bottom: 2rem;">
+                <span class="section-tag">// Beyond The Browser</span>
+                <h2 class="section-title">Real-World Applications</h2>
+            </div>
+
+            <div class="app-grid">
+                <div class="glass-card feature-card">
+                    <h3>🗺 GPS &amp; Navigation</h3>
+                    <p>Apps like Google Maps use A* and Dijkstra variants to compute optimal driving routes across millions of road intersections.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <h3>🤖 Robotics &amp; Drones</h3>
+                    <p>Autonomous warehouse robots and delivery drones rely on grid pathfinding to avoid obstacles dynamically in real time.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <h3>🎮 Video Game AI</h3>
+                    <p>NPCs, enemies, and strategy units navigate complex game maps using A* search and procedural dungeon generation.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <h3>🌐 Network Routing</h3>
+                    <p>Data packets traverse routers and switches across the internet using shortest-path graph algorithms to minimize latency.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <h3>🔌 PCB &amp; Circuit Design</h3>
+                    <p>Electronic design software routes copper traces on crowded circuit boards using BFS/Lee's maze routing algorithms.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <h3>🚨 Emergency Evacuation</h3>
+                    <p>Smart building safety systems calculate fastest unobstructed exit paths during fires or emergencies.</p>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top: 3rem;">
+                <a href="maze.html" class="btn btn-primary btn-lg">Enter Maze Explorer →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>© 2026 <strong style="color:var(--neon-cyan)">MAZE CRAFT</strong> — College Project &amp; DSA Visualizer</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="maze.html">Explore Maze</a>
+                <a href="algorithms.html">Algorithms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/sound.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

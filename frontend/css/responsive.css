@@ -1,0 +1,143 @@
+/* ============================================================
+   MAZE CRAFT — Responsive Design (Tablet & Mobile)
+   ============================================================ */
+
+@media (max-width: 1180px) {
+    .stats-strip {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 1.2rem;
+    }
+
+    .race-grid,
+    .charts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .race-grid .race-card:last-child,
+    .charts-grid .chart-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 520px;
+        width: 100%;
+        justify-self: center;
+    }
+}
+
+@media (max-width: 960px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid,
+    .algo-preview-grid,
+    .app-grid,
+    .winner-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem 1.25rem 1.5rem;
+        background: rgba(3, 6, 17, 0.97);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.28s ease, opacity 0.25s ease;
+    }
+
+    .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .nav-links a {
+        padding: 0.85rem 1rem;
+        border-radius: 10px;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .nav-actions .btn-nav-cta {
+        display: none;
+    }
+}
+
+@media (max-width: 680px) {
+    .container {
+        width: calc(100% - 1.5rem);
+    }
+
+    .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-grid,
+    .algo-preview-grid,
+    .app-grid,
+    .winner-strip,
+    .race-grid,
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .race-grid .race-card:last-child,
+    .charts-grid .chart-card:last-child {
+        max-width: none;
+    }
+
+    .hero {
+        padding-top: calc(var(--nav-height) + 1.5rem);
+    }
+
+    .hero-cta-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .stage-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .canvas-frame {
+        padding: 6px;
+    }
+
+    .compare-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar-group {
+        justify-content: flex-start;
+    }
+
+    .status-pill .status-text-long {
+        display: none;
+    }
+
+    .arch-arrow {
+        display: none;
+    }
+}
